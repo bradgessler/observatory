@@ -6,7 +6,7 @@ defmodule Mix.Tasks.Site.BuildTest do
   import ExUnit.CaptureIO
 
   @moduletag :tmp_dir
-  @site "https://bradgessler.github.io/observatory-blog"
+  @site "https://observatory.bradgessler.com"
 
   setup %{tmp_dir: dir} do
     File.mkdir_p!(Path.join(dir, "posts/images"))
@@ -75,7 +75,7 @@ defmodule Mix.Tasks.Site.BuildTest do
     {index, post} = build(dir, ["--ogplus", "https://test.ogplus.net/"])
 
     assert post =~
-             ~s(<meta property="og:image" content="https://test.ogplus.net/observatory-blog/2026-09-19-first-light.html" />)
+             ~s(<meta property="og:image" content="https://test.ogplus.net/2026-09-19-first-light.html" />)
 
     assert post =~ ~s(<meta property="og:url" content="#{@site}/2026-09-19-first-light.html" />)
     assert post =~ ~s(<meta property="og:type" content="article" />)
@@ -96,7 +96,7 @@ defmodule Mix.Tasks.Site.BuildTest do
     refute post =~ "og:image:alt"
 
     assert index =~
-             ~s(<meta property="og:image" content="https://test.ogplus.net/observatory-blog/" />)
+             ~s(<meta property="og:image" content="https://test.ogplus.net/" />)
 
     assert index =~ ~s(<meta property="og:url" content="#{@site}/" />)
     assert index =~ ~s(<meta property="og:type" content="website" />)
@@ -213,7 +213,7 @@ defmodule Mix.Tasks.Site.BuildTest do
       build(dir, ["--ogplus", "https://test.ogplus.net"])
       html = page(dir, "2026-10-03/orion-nebula.html")
 
-      assert html =~ ~s(<meta property="og:image" content="https://test.ogplus.net/observatory-blog/observations/2026-10-03/orion-nebula.html" />)
+      assert html =~ ~s(<meta property="og:image" content="https://test.ogplus.net/observations/2026-10-03/orion-nebula.html" />)
       assert html =~ ~s(<meta property="og:plus:viewport:width" content="1200" />)
       assert html =~ ~r|<meta property="og:plus:cache:etag" content="[0-9a-f]{12}" />|
 

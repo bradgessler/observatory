@@ -292,7 +292,7 @@ defmodule Mix.Tasks.Site.Build do
     <header class="site">
       <h1>#{@site_name}</h1>
       <p class="lede">#{esc(@lede)}</p>
-      <p class="lede"><a href="https://github.com/bradgessler/observatory">Source on GitHub</a></p>
+      <p class="lede">By <a href="https://bradgessler.com/">Brad Gessler</a> · <a href="https://github.com/bradgessler/observatory">Source on GitHub</a></p>
     </header>
     #{latest_night(sessions)}
     <ul class="posts">#{items}</ul>
@@ -343,6 +343,7 @@ defmodule Mix.Tasks.Site.Build do
       #{nav_link(older, "Earlier")}
       #{nav_link(newer, "Later")}
     </nav>
+    #{rights(post.date.year)}
     """)
   end
 
@@ -445,7 +446,8 @@ defmodule Mix.Tasks.Site.Build do
   end
 
   # The pictures and the words about them are Brad's (COPYRIGHT.md); every page of them says so.
-  defp rights(year), do: ~s(<p class="rights">© #{year} Brad Gessler. The pictures and the words are his own; all rights reserved.</p>)
+  # Brad's name links home to bradgessler.com, the site this one belongs to.
+  defp rights(year), do: ~s(<p class="rights">© #{year} <a href="https://bradgessler.com/">Brad Gessler</a>. The pictures and the words are his own; all rights reserved.</p>)
 
   # Four of a night's pictures side by side, for a link to that night.
   defp strip(night, prefix) do

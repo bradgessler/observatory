@@ -9,7 +9,7 @@ The site has a part for observations, grouped by night. A night's page is
 its pictures on black; each opens a page with the plain picture up top, then
 the annotated one with the facts, then the part for photographers. First
 done for the night of 3 October 2026:
-https://bradgessler.github.io/observatory-blog/observations/2026-10-03/
+https://observatory.bradgessler.com/observations/2026-10-03/
 
 Before this: `stack-pictures`, `finish-pictures`, `annotate-pictures`.
 After it: `share-cards` for the link previews.

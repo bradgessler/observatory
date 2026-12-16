@@ -40,15 +40,16 @@ defmodule Mix.Tasks.Site.Build do
   @out "_site"
 
   # Where bin/publish-blog puts it. Link previews need absolute URLs.
-  @url "https://bradgessler.github.io/observatory-blog"
+  # Served by GitHub Pages from the observatory-blog repo, on Brad's domain.
+  @url "https://observatory.bradgessler.com"
 
   # OpenGraph+ (https://opengraphplus.com) renders each page into its share
   # image: og:image is the site's connection URL followed by the page's path.
   # The connection URL is issued per site (`ogplus site create
-  # bradgessler.github.io` made this one, 4 October 2026) and is public: it is
+  # observatory.bradgessler.com` made this one, 16 December 2026) and is public: it is
   # in every page's og:image. Set to nil, or built with `--ogplus ""`, a page
   # shares with its hero picture instead.
-  @ogplus "https://mlghbepw.ogplus.net"
+  @ogplus "https://y0ow9lyk.ogplus.net"
 
   @site_name "Observatory"
   @lede "Telescope control in Elixir: a mount driver, a Phoenix LiveView controller a phone opens, and a Nerves image for a Pi. Notes from building it."
@@ -88,6 +89,10 @@ defmodule Mix.Tasks.Site.Build do
     write_observations(sessions, out, site)
     # GitHub Pages runs Jekyll unless told not to; these are already built
     File.write!(Path.join(out, ".nojekyll"), "")
+    # GitHub Pages serves the site on this domain only while the published
+    # repo holds a CNAME file naming it; every publish replaces the repo's
+    # contents, so the build writes it each time.
+    File.write!(Path.join(out, "CNAME"), URI.parse(@url).host <> "\n")
 
     Mix.shell().info("#{length(posts)} posts, #{length(sessions)} observing nights → #{out}/")
   end

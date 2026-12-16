@@ -13,4 +13,4 @@ cd "$WORK"
 git add -A
 git commit -q -m "${1:-Rebuild the site}" || { echo "nothing to publish"; exit 0; }
 git push -q
-echo "published: https://bradgessler.github.io/observatory-blog/"
+echo "published: https://observatory.bradgessler.com/"
